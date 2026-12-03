@@ -1,7 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
-import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import http from 'node:http';
 import https from 'node:https';
@@ -17,6 +16,7 @@ import {
 } from '../lib/cli-updater.js';
 import { createAgentConfigStore } from '../lib/presets.js';
 import { createCatalogManager, createConnectionRegistry } from '../lib/catalog-models.js';
+import { buildZip } from './zip-fixture.mjs';
 
 const TARGET_BY_PLAT = {
   'win32-x64': 'windows_amd64',
@@ -630,29 +630,13 @@ test('Antigravity ZIP install copies the external harness beside the executable'
   const root = tempDir('acp-updater-zip-');
   const storeFile = path.join(root, 'acp-agents.json');
   const runtimeDir = path.join(root, 'runtime');
-  const sourceDir = path.join(root, 'archive-source');
   const zipPath = path.join(root, 'bundle.zip');
   try {
-    fs.mkdirSync(sourceDir, { recursive: true });
-    fs.writeFileSync(path.join(sourceDir, 'agy.exe'), 'zip-binary');
-    fs.writeFileSync(path.join(sourceDir, 'localharness_external.exe'), 'zip-harness');
-    execFileSync(
-      'powershell',
-      [
-        '-NoProfile',
-        '-Command',
-        '$source = [Environment]::GetEnvironmentVariable("ACP_TEST_ZIP_SOURCE"); $archive = [Environment]::GetEnvironmentVariable("ACP_TEST_ZIP_PATH"); Compress-Archive -Path (Join-Path $source "*") -DestinationPath $archive -Force',
-      ],
-      {
-        windowsHide: true,
-        env: {
-          ...process.env,
-          ACP_TEST_ZIP_SOURCE: sourceDir,
-          ACP_TEST_ZIP_PATH: zipPath,
-        },
-      },
-    );
-    const zipBytes = fs.readFileSync(zipPath);
+    const zipBytes = buildZip([
+      { name: 'agy.exe', data: 'zip-binary' },
+      { name: 'localharness_external.exe', data: 'zip-harness' },
+    ]);
+    fs.writeFileSync(zipPath, zipBytes);
     const releaseId = crypto.createHash('sha256').update(zipBytes).digest('hex');
     const store = createAgentConfigStore(storeFile);
     const agent = store.getAgentById('antigravity');
