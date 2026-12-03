@@ -106,7 +106,7 @@
 | `lib/acp-session.js`、`lib/acp-turn.js` | ACP 会话生命周期与回合调度 |
 | `lib/catalog-models.js`、`lib/acp-config-options.js` | 模型目录探测与模型参数规范化 |
 | `lib/llm-adapter.js`、`lib/prompt-context.js` | LLM Provider 适配、辅助调用过滤与上下文交接 |
-| `lib/delegation*.js`、`lib/tasks.js`、`lib/desktop-confirm.js` | 任务委派、目录安全校验、桌面确认与持久化 |
+| `lib/delegation*.js`、`lib/tasks.js` | 任务委派、目录安全校验与持久化 |
 | `lib/team.js` | Agent Teams 协作工具 |
 | `lib/cli-updater.js` | 受管 CLI 版本检查与更新 |
 | `lib/mcp-server.js`、`lib/http-transport.js` | 内置 MCP 服务、RPC 与 HTTP 传输 |
