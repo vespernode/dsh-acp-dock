@@ -821,7 +821,7 @@ test('host 0.2.2 subagent registration succeeds without defineTool, registerCont
       { agent: parent, signal },
     );
     assert.equal(activations.length, 1);
-    const expectedCwd = fs.realpathSync(dir);
+    const expectedCwd = fs.realpathSync.native(dir);
     assert.equal(activations[0].cwd, expectedCwd, 'startActivation must receive top-level cwd for DSH 0.2.2');
     assert.equal(activations[0].environment.cwd, expectedCwd);
 
