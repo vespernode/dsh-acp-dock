@@ -821,8 +821,9 @@ test('host 0.2.2 subagent registration succeeds without defineTool, registerCont
       { agent: parent, signal },
     );
     assert.equal(activations.length, 1);
-    assert.equal(activations[0].cwd, dir, 'startActivation must receive top-level cwd for DSH 0.2.2');
-    assert.equal(activations[0].environment.cwd, dir);
+    const expectedCwd = fs.realpathSync(dir);
+    assert.equal(activations[0].cwd, expectedCwd, 'startActivation must receive top-level cwd for DSH 0.2.2');
+    assert.equal(activations[0].environment.cwd, expectedCwd);
 
     // Simulate reload where `active` map no longer holds the activation: cancel must use interrupt(), never drainDescendants().
     const reopened = (await import('../lib/tasks.js')).createTaskStore(ctx, storeFile);
