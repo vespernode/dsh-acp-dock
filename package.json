@@ -1,0 +1,84 @@
+{
+  "name": "@vespernode/dsh-acp-dock",
+  "description": "DeepSeek Harness plugin for connecting and orchestrating external ACP agents.",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "lib/index.js",
+  "license": "MIT",
+  "scripts": {
+    "build:client": "node tools/build-client.mjs",
+    "check:client": "node tools/build-client.mjs --check",
+    "build:runtime": "npm --prefix tools/runtime-build run build",
+    "check:runtime": "npm --prefix tools/runtime-build run check",
+    "check:t3code": "node tools/sync-t3code.mjs --check",
+    "sync:t3code": "node tools/sync-t3code.mjs --sync",
+    "test": "node --test tests/plugin.test.mjs tests/tasks.test.mjs tests/auth.test.mjs tests/reliability.test.mjs tests/client-options.test.mjs tests/hardening.test.mjs tests/team.test.mjs tests/notices-compliance.test.mjs tests/client-build-sync.test.mjs tests/security-sandbox.test.mjs tests/desktop-confirm.test.mjs tests/http-mcp.test.mjs tests/runtime-lifecycle.test.mjs tests/client-unit.test.mjs tests/cli-updater.test.mjs tests/delete-builtin.test.mjs tests/context-window.test.mjs",
+    "test:client": "node --test tests/client-compat.test.mjs",
+    "test:host-compat": "node --test tests/host-compat.test.mjs",
+    "test:host": "node tests/host-integration.mjs",
+    "test:team": "node tests/team-integration.mjs",
+    "test:installed-host": "node --test tests/installed-host.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vespernode/dsh-acp-dock.git"
+  },
+  "homepage": "https://github.com/vespernode/dsh-acp-dock#readme",
+  "bugs": {
+    "url": "https://github.com/vespernode/dsh-acp-dock/issues"
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "acp",
+    "claude-code",
+    "codex",
+    "antigravity",
+    "devin"
+  ],
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/dsh-tools": "^0.2.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-tools": {
+      "optional": true
+    }
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-settings-general",
+        "@deepseek-ai/dsh-client-ui-model-selection",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ],
+      "platform": "web"
+    }
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./presets": "./lib/presets.js",
+    "./client": "./client/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "client",
+    "cordis.patch.yml",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md",
+    "tools/host-compat"
+  ]
+}

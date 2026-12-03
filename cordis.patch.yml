@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-acp-dock
+      name: '@vespernode/dsh-acp-dock'
